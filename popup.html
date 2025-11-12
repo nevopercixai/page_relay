@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>PageRelay Configuration</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 500px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-size: 14px;
+      color: #333;
+      padding: 16px;
+    }
+
+    h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #1a73e8;
+    }
+
+    h2 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 16px;
+      margin-bottom: 8px;
+      color: #555;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 500;
+      color: #666;
+    }
+
+    input[type="text"],
+    input[type="url"] {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    input[type="text"]:focus,
+    input[type="url"]:focus {
+      outline: none;
+      border-color: #1a73e8;
+      box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.1);
+    }
+
+    button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    button.primary {
+      background-color: #1a73e8;
+      color: white;
+    }
+
+    button.primary:hover {
+      background-color: #1557b0;
+    }
+
+    button.secondary {
+      background-color: #f1f3f4;
+      color: #333;
+      margin-left: 8px;
+    }
+
+    button.secondary:hover {
+      background-color: #e8eaed;
+    }
+
+    button.danger {
+      background-color: #d93025;
+      color: white;
+    }
+
+    button.danger:hover {
+      background-color: #b31412;
+    }
+
+    .url-config-list {
+      margin-top: 16px;
+    }
+
+    .url-config-item {
+      background: #f8f9fa;
+      border: 1px solid #e8eaed;
+      border-radius: 4px;
+      padding: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .url-config-item:hover {
+      background: #f1f3f4;
+    }
+
+    .url-config-item strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #1a73e8;
+    }
+
+    .url-config-item small {
+      color: #666;
+    }
+
+    .button-group {
+      display: flex;
+      margin-top: 16px;
+    }
+
+    .status-message {
+      margin-top: 12px;
+      padding: 8px;
+      border-radius: 4px;
+      font-size: 13px;
+      display: none;
+    }
+
+    .status-message.success {
+      background-color: #e6f4ea;
+      color: #137333;
+      border: 1px solid #c6e1c8;
+    }
+
+    .status-message.error {
+      background-color: #fce8e6;
+      color: #c5221f;
+      border: 1px solid #f4c7c3;
+    }
+
+    /* Modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+    }
+
+    .modal.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      width: 90%;
+      max-width: 600px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #666;
+      padding: 0;
+      width: 32px;
+      height: 32px;
+    }
+
+    .close-modal:hover {
+      color: #333;
+    }
+
+    .custom-field {
+      display: grid;
+      grid-template-columns: 1fr 2fr 100px 40px;
+      gap: 8px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+
+    .custom-field input,
+    .custom-field select {
+      padding: 6px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+
+    .custom-field button {
+      padding: 6px;
+      background: #d93025;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .custom-field button:hover {
+      background: #b31412;
+    }
+
+    #addFieldBtn {
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>PageRelay Configuration</h1>
+
+  <div id="mainConfig">
+    <label for="backendUrl">Backend URL:</label>
+    <input type="url" id="backendUrl" placeholder="https://api.example.com/relay" />
+
+    <div class="button-group">
+      <button id="saveBackendBtn" class="primary">Save Backend URL</button>
+    </div>
+
+    <h2>URL Configurations</h2>
+    <button id="addUrlConfigBtn" class="primary">Add URL Configuration</button>
+
+    <div id="urlConfigList" class="url-config-list"></div>
+
+    <div id="statusMessage" class="status-message"></div>
+  </div>
+
+  <!-- URL Configuration Modal -->
+  <div id="urlConfigModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Configure URL Pattern</h2>
+        <button class="close-modal" id="closeModalBtn">&times;</button>
+      </div>
+
+      <input type="hidden" id="configIndex" value="-1" />
+
+      <label for="urlPattern">URL Pattern (use * for wildcards):</label>
+      <input type="text" id="urlPattern" placeholder="https://example.com/*" />
+
+      <label>Custom Fields:</label>
+      <button id="startPickerBtn" class="secondary">Visual Field Picker</button>
+
+      <div id="customFieldsContainer" style="margin-top: 12px;"></div>
+
+      <button id="addFieldBtn" class="secondary">Add Field Manually</button>
+
+      <div class="button-group">
+        <button id="saveConfigBtn" class="primary">Save Configuration</button>
+        <button id="deleteConfigBtn" class="danger" style="display: none;">Delete</button>
+        <button id="cancelConfigBtn" class="secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CRITICAL: Load utils.js BEFORE popup.js -->
+  <script src="utils.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

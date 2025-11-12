@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Icon Generator</title>
+</head>
+<body>
+    <h1>PageRelay Icon Generator</h1>
+    <p>This will generate icon PNG files from the SVG.</p>
+
+    <canvas id="canvas16" width="16" height="16" style="border: 1px solid #ccc; margin: 5px;"></canvas>
+    <canvas id="canvas48" width="48" height="48" style="border: 1px solid #ccc; margin: 5px;"></canvas>
+    <canvas id="canvas128" width="128" height="128" style="border: 1px solid #ccc; margin: 5px;"></canvas>
+
+    <div>
+        <button id="download16">Download 16x16</button>
+        <button id="download48">Download 48x48</button>
+        <button id="download128">Download 128x128</button>
+    </div>
+
+    <script>
+        const svgContent = `<svg width="128" height="128" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="64" cy="64" r="60" fill="#4285f4"/>
+  <rect x="32" y="24" width="44" height="60" rx="4" fill="white"/>
+  <rect x="40" y="36" width="28" height="3" rx="1.5" fill="#4285f4"/>
+  <rect x="40" y="44" width="28" height="3" rx="1.5" fill="#4285f4"/>
+  <rect x="40" y="52" width="20" height="3" rx="1.5" fill="#4285f4"/>
+  <path d="M 72 44 L 88 54 L 72 64 Z" fill="white"/>
+  <rect x="82" y="52" width="14" height="4" fill="white"/>
+  <circle cx="96" cy="74" r="10" fill="white"/>
+  <circle cx="96" cy="74" r="6" fill="#4285f4"/>
+  <circle cx="96" cy="74" r="3" fill="white"/>
+</svg>`;
+
+        function createIcon(size) {
+            const canvas = document.getElementById(`canvas${size}`);
+            const ctx = canvas.getContext('2d');
+
+            const img = new Image();
+            const blob = new Blob([svgContent], { type: 'image/svg+xml' });
+            const url = URL.createObjectURL(blob);
+
+            img.onload = function() {
+                ctx.drawImage(img, 0, 0, size, size);
+                URL.revokeObjectURL(url);
+            };
+
+            img.src = url;
+        }
+
+        function downloadIcon(size) {
+            const canvas = document.getElementById(`canvas${size}`);
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `icon${size}.png`;
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+        }
+
+        // Create icons on load
+        createIcon(16);
+        createIcon(48);
+        createIcon(128);
+
+        // Add download handlers
+        document.getElementById('download16').addEventListener('click', () => downloadIcon(16));
+        document.getElementById('download48').addEventListener('click', () => downloadIcon(48));
+        document.getElementById('download128').addEventListener('click', () => downloadIcon(128));
+    </script>
+</body>
+</html>

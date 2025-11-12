@@ -1,0 +1,24 @@
+{
+  "name": "pagerelay-example-backend",
+  "version": "1.0.0",
+  "description": "Example backend server for PageRelay Chrome extension",
+  "main": "example-backend.js",
+  "scripts": {
+    "start": "node example-backend.js",
+    "dev": "nodemon example-backend.js"
+  },
+  "keywords": [
+    "chrome-extension",
+    "web-scraping",
+    "data-extraction"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
