@@ -1,0 +1,45 @@
+{
+  "backendUrl": "http://localhost:3001/relay",
+  "urlConfigs": [
+    {
+      "urlPattern": "http://localhost:3002/*",
+      "fields": [
+        {
+          "name": "product_title",
+          "selector": "#product-1-title",
+          "attribute": "textContent"
+        },
+        {
+          "name": "product_price",
+          "selector": "#product-1-price",
+          "attribute": "textContent"
+        },
+        {
+          "name": "product_description",
+          "selector": "#product-1-description",
+          "attribute": "textContent"
+        },
+        {
+          "name": "product_link",
+          "selector": "#product-1-link",
+          "attribute": "href"
+        }
+      ]
+    },
+    {
+      "urlPattern": "file://*/test-page.html",
+      "fields": [
+        {
+          "name": "product_title",
+          "selector": "#product-1-title",
+          "attribute": "textContent"
+        },
+        {
+          "name": "product_price",
+          "selector": "#product-1-price",
+          "attribute": "textContent"
+        }
+      ]
+    }
+  ]
+}

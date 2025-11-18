@@ -48,6 +48,11 @@ function setupEventListeners() {
   // Backend URL save button
   document.getElementById('saveBackendBtn').addEventListener('click', saveBackendUrl);
 
+  // Import/Export buttons
+  document.getElementById('importConfigBtn').addEventListener('click', importConfig);
+  document.getElementById('exportConfigBtn').addEventListener('click', exportConfig);
+  document.getElementById('configFileInput').addEventListener('change', handleConfigFileSelect);
+
   // Add URL configuration button
   document.getElementById('addUrlConfigBtn').addEventListener('click', () => {
     openUrlConfigModal();
@@ -154,10 +159,10 @@ function renderUrlConfigList() {
   }
 
   container.innerHTML = urlConfigs.map((config, index) => {
-    const fieldCount = config.customFields ? config.customFields.length : 0;
+    const fieldCount = config.fields ? config.fields.length : 0;
     return `
       <div class="url-config-item" data-index="${index}">
-        <strong>${escapeHtml(config.pattern)}</strong>
+        <strong>${escapeHtml(config.urlPattern)}</strong>
         <small>${fieldCount} field${fieldCount !== 1 ? 's' : ''}</small>
       </div>
     `;
@@ -187,11 +192,11 @@ function openUrlConfigModal(configIndex = -1) {
   if (configIndex >= 0 && urlConfigs[configIndex]) {
     // Edit existing configuration
     const config = urlConfigs[configIndex];
-    document.getElementById('urlPattern').value = config.pattern;
+    document.getElementById('urlPattern').value = config.urlPattern;
 
-    // Load custom fields
-    if (config.customFields) {
-      config.customFields.forEach(field => {
+    // Load fields
+    if (config.fields) {
+      config.fields.forEach(field => {
         addCustomFieldInput(field.name, field.selector, field.attribute);
       });
     }
@@ -259,11 +264,11 @@ async function saveUrlConfig() {
   }
 
   if (customFields.length === 0) {
-    showStatus('Please add at least one custom field', 'error');
+    showStatus('Please add at least one field', 'error');
     return;
   }
 
-  const config = { pattern, customFields };
+  const config = { urlPattern: pattern, fields: customFields };
 
   try {
     if (configIndex >= 0) {
@@ -398,6 +403,105 @@ function showStatus(message, type = 'success') {
   setTimeout(() => {
     statusEl.style.display = 'none';
   }, 3000);
+}
+
+/**
+ * Import configuration from JSON file
+ */
+function importConfig() {
+  console.log('[Popup] Import config button clicked');
+  document.getElementById('configFileInput').click();
+}
+
+/**
+ * Handle file selection for import
+ */
+async function handleConfigFileSelect(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  console.log('[Popup] Config file selected:', file.name);
+
+  try {
+    const text = await file.text();
+    const result = importConfigFromJson(text);
+
+    if (!result.success) {
+      console.error('[Popup] Config validation failed:', result.errors);
+      showStatus(`Invalid configuration: ${result.errors[0]}`, 'error');
+      return;
+    }
+
+    // Save to chrome.storage
+    await chrome.storage.sync.set({
+      backendUrl: result.config.backendUrl,
+      urlConfigs: result.config.urlConfigs
+    });
+
+    // Reload UI
+    await loadConfiguration();
+
+    showStatus('Configuration imported successfully!', 'success');
+    console.log('[Popup] Configuration imported:', result.config);
+
+  } catch (error) {
+    console.error('[Popup] Error importing config:', error);
+    showStatus(`Error importing config: ${error.message}`, 'error');
+  }
+
+  // Reset file input
+  event.target.value = '';
+}
+
+/**
+ * Export configuration to JSON file
+ */
+async function exportConfig() {
+  console.log('[Popup] Export config button clicked');
+
+  try {
+    // Get current configuration
+    const data = await chrome.storage.sync.get(['backendUrl', 'urlConfigs']);
+
+    if (!data.backendUrl || !data.urlConfigs || data.urlConfigs.length === 0) {
+      showStatus('No configuration to export. Please configure the extension first.', 'error');
+      return;
+    }
+
+    const config = {
+      backendUrl: data.backendUrl,
+      urlConfigs: data.urlConfigs
+    };
+
+    // Validate before export
+    const validation = validateConfig(config);
+    if (!validation.valid) {
+      console.error('[Popup] Invalid config:', validation.errors);
+      showStatus(`Cannot export invalid configuration: ${validation.errors[0]}`, 'error');
+      return;
+    }
+
+    // Convert to JSON
+    const jsonString = exportConfigToJson(config);
+
+    // Create download
+    const blob = new Blob([jsonString], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `pagerelay-config-${Date.now()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    showStatus('Configuration exported successfully!', 'success');
+    console.log('[Popup] Configuration exported');
+
+  } catch (error) {
+    console.error('[Popup] Error exporting config:', error);
+    showStatus(`Error exporting config: ${error.message}`, 'error');
+  }
 }
 
 console.log('[Popup] Script loaded');

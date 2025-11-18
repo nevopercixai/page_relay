@@ -31,14 +31,25 @@ async function checkAndProcessPage() {
     const { urlConfigs = [] } = await chrome.storage.sync.get('urlConfigs');
 
     console.log('[Content] Checking URL configurations:', urlConfigs.length);
+    console.log('[Content] Current URL:', currentUrl);
+
+    // Debug: Log all configurations
+    urlConfigs.forEach((config, index) => {
+      console.log(`[Content] Config ${index}:`, {
+        urlPattern: config.urlPattern,
+        hasFields: !!config.fields,
+        fieldCount: config.fields?.length || 0,
+        matches: matchesPattern(currentUrl, config.urlPattern)
+      });
+    });
 
     // Find matching configuration
     const matchingConfig = urlConfigs.find(config =>
-      matchesPattern(currentUrl, config.pattern)
+      matchesPattern(currentUrl, config.urlPattern)
     );
 
     if (matchingConfig) {
-      console.log('[Content] Found matching configuration:', matchingConfig.pattern);
+      console.log('[Content] Found matching configuration:', matchingConfig.urlPattern);
       await collectAndSendData(matchingConfig);
     } else {
       console.log('[Content] No matching configuration for:', currentUrl);
@@ -63,11 +74,11 @@ async function collectAndSendData(config) {
       fields: {}
     };
 
-    // Collect custom fields using CSS selectors
+    // Collect fields using CSS selectors
     let fieldsCollected = 0;
     let fieldsNotFound = 0;
 
-    config.customFields.forEach(field => {
+    config.fields.forEach(field => {
       try {
         const element = document.querySelector(field.selector);
 

@@ -1,7 +1,7 @@
 {
-  "name": "pagerelay-example-backend",
+  "name": "pagerelay-extension",
   "version": "1.0.0",
-  "description": "Example backend server for PageRelay Chrome extension",
+  "description": "Chrome extension for extracting web page data with configurable CSS selectors",
   "main": "example-backend.js",
   "scripts": {
     "start": "node example-backend.js",
@@ -10,13 +10,14 @@
   "keywords": [
     "chrome-extension",
     "web-scraping",
-    "data-extraction"
+    "data-extraction",
+    "json-config"
   ],
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "express": "^4.18.2",
-    "cors": "^2.8.5"
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
   },
   "devDependencies": {
     "nodemon": "^3.0.1"
