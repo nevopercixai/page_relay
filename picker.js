@@ -274,7 +274,7 @@ function getSelector(element) {
       }
     }
 
-    // Add nth-child if there are siblings of same type
+    // Add nth-of-type if there are siblings of same type
     const parent = current.parentElement;
     if (parent) {
       const siblings = Array.from(parent.children).filter(
@@ -282,7 +282,7 @@ function getSelector(element) {
       );
       if (siblings.length > 1) {
         const index = siblings.indexOf(current) + 1;
-        selector += `:nth-child(${index})`;
+        selector += `:nth-of-type(${index})`;
       }
     }
 
