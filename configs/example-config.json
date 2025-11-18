@@ -1,0 +1,55 @@
+{
+  "backendUrl": "http://localhost:3000/relay",
+  "urlConfigs": [
+    {
+      "urlPattern": "https://example.com/products/*",
+      "fields": [
+        {
+          "name": "product_title",
+          "selector": "h1.product-title",
+          "attribute": "textContent"
+        },
+        {
+          "name": "product_price",
+          "selector": ".price",
+          "attribute": "textContent"
+        },
+        {
+          "name": "product_description",
+          "selector": ".description",
+          "attribute": "textContent"
+        },
+        {
+          "name": "product_image",
+          "selector": "img.product-image",
+          "attribute": "src"
+        },
+        {
+          "name": "product_link",
+          "selector": "a.product-link",
+          "attribute": "href"
+        }
+      ]
+    },
+    {
+      "urlPattern": "https://news.example.com/*",
+      "fields": [
+        {
+          "name": "article_title",
+          "selector": "h1.article-title",
+          "attribute": "textContent"
+        },
+        {
+          "name": "article_author",
+          "selector": ".author-name",
+          "attribute": "textContent"
+        },
+        {
+          "name": "article_date",
+          "selector": "time",
+          "attribute": "textContent"
+        }
+      ]
+    }
+  ]
+}

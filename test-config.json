@@ -1,0 +1,51 @@
+{
+  "$schema": "./configs/config-schema.json",
+  "backendUrl": "http://localhost:3000/relay",
+  "urlConfigs": [
+    {
+      "urlPattern": "*test.html",
+      "fields": [
+        {
+          "name": "page_title",
+          "selector": ".page-title",
+          "attribute": "textContent"
+        },
+        {
+          "name": "product_1_title",
+          "selector": "#product-1-title",
+          "attribute": "textContent"
+        },
+        {
+          "name": "product_1_price",
+          "selector": ".product-card:nth-child(2) .product-price",
+          "attribute": "textContent"
+        },
+        {
+          "name": "product_1_description",
+          "selector": ".product-card:nth-child(2) .product-description",
+          "attribute": "textContent"
+        },
+        {
+          "name": "product_1_link",
+          "selector": ".product-card:nth-child(2) .product-link",
+          "attribute": "href"
+        },
+        {
+          "name": "product_1_image",
+          "selector": ".product-card:nth-child(2) .product-image",
+          "attribute": "src"
+        },
+        {
+          "name": "product_1_stock",
+          "selector": ".product-card:nth-child(2) .stock-status",
+          "attribute": "textContent"
+        },
+        {
+          "name": "product_1_rating",
+          "selector": ".product-card:nth-child(2) .rating",
+          "attribute": "textContent"
+        }
+      ]
+    }
+  ]
+}

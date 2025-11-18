@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PageRelay Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .product-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .product-title {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .product-price {
+            color: #e91e63;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .product-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .product-link {
+            color: #2196f3;
+            text-decoration: none;
+        }
+        .product-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+        .stock-status {
+            display: inline-block;
+            padding: 5px 10px;
+            background-color: #4caf50;
+            color: white;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .rating {
+            color: #ff9800;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="page-title">Test Products Page</h1>
+
+    <div class="product-card">
+        <h2 class="product-title" id="product-1-title">Premium Wireless Headphones</h2>
+        <div class="product-price">$129.99</div>
+        <p class="product-description">High-quality wireless headphones with noise cancellation, 30-hour battery life, and premium sound quality. Perfect for music lovers and professionals.</p>
+        <img class="product-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%23ddd' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='20' fill='%23999'%3EHeadphones Image%3C/text%3E%3C/svg%3E" alt="Wireless Headphones">
+        <div class="stock-status">In Stock</div>
+        <div class="rating">★★★★★ 4.8/5.0</div>
+        <br><br>
+        <a class="product-link" href="https://example.com/products/headphones">View Product Details</a>
+    </div>
+
+    <div class="product-card">
+        <h2 class="product-title" id="product-2-title">Smart Fitness Tracker</h2>
+        <div class="product-price">$79.99</div>
+        <p class="product-description">Advanced fitness tracker with heart rate monitoring, sleep tracking, and GPS. Water-resistant design with 7-day battery life.</p>
+        <img class="product-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%23ddd' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='20' fill='%23999'%3EFitness Tracker Image%3C/text%3E%3C/svg%3E" alt="Fitness Tracker">
+        <div class="stock-status">In Stock</div>
+        <div class="rating">★★★★☆ 4.5/5.0</div>
+        <br><br>
+        <a class="product-link" href="https://example.com/products/fitness-tracker">View Product Details</a>
+    </div>
+
+    <div class="product-card">
+        <h2 class="product-title" id="product-3-title">Mechanical Gaming Keyboard</h2>
+        <div class="product-price">$149.99</div>
+        <p class="product-description">RGB mechanical keyboard with custom switches, programmable keys, and aluminum frame. Built for gamers and typists who demand the best.</p>
+        <img class="product-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%23ddd' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='20' fill='%23999'%3EKeyboard Image%3C/text%3E%3C/svg%3E" alt="Gaming Keyboard">
+        <div class="stock-status">In Stock</div>
+        <div class="rating">★★★★★ 4.9/5.0</div>
+        <br><br>
+        <a class="product-link" href="https://example.com/products/keyboard">View Product Details</a>
+    </div>
+
+    <footer style="text-align: center; margin-top: 40px; color: #999;">
+        <p>PageRelay Extension Test Page - Use this page to test data extraction</p>
+    </footer>
+</body>
+</html>

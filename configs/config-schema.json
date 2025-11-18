@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PageRelay Configuration",
+  "description": "Configuration schema for PageRelay Chrome extension",
+  "type": "object",
+  "required": ["backendUrl", "urlConfigs"],
+  "properties": {
+    "backendUrl": {
+      "type": "string",
+      "description": "URL of the backend server to send extracted data to",
+      "format": "uri",
+      "pattern": "^https?://",
+      "examples": [
+        "http://localhost:3000/relay",
+        "https://api.example.com/data"
+      ]
+    },
+    "urlConfigs": {
+      "type": "array",
+      "description": "Array of URL pattern configurations for data extraction",
+      "items": {
+        "$ref": "#/definitions/urlConfig"
+      }
+    }
+  },
+  "definitions": {
+    "urlConfig": {
+      "type": "object",
+      "required": ["urlPattern", "fields"],
+      "properties": {
+        "urlPattern": {
+          "type": "string",
+          "description": "URL pattern to match (supports * wildcard)",
+          "minLength": 1,
+          "examples": [
+            "https://example.com/*",
+            "https://*.example.com/products/*",
+            "http://localhost:3002/*"
+          ]
+        },
+        "fields": {
+          "type": "array",
+          "description": "Fields to extract from matching pages",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/field"
+          }
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "required": ["name", "selector", "attribute"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the field (used as key in extracted data)",
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "examples": ["product_title", "price", "description"]
+        },
+        "selector": {
+          "type": "string",
+          "description": "CSS selector to find the element",
+          "minLength": 1,
+          "examples": [
+            "#product-title",
+            ".product-price",
+            "h1.title"
+          ]
+        },
+        "attribute": {
+          "type": "string",
+          "description": "Element attribute to extract",
+          "enum": [
+            "textContent",
+            "innerText",
+            "href",
+            "src",
+            "value",
+            "alt",
+            "title",
+            "data-value"
+          ],
+          "default": "textContent"
+        }
+      }
+    }
+  }
+}
